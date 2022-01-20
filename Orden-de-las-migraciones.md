@@ -1,6 +1,6 @@
 Habria que utilizar estos comandos en este orden:
 
-php artisan migrate:refresh --path=database/migrations/2022_01_19_083043_roles_empresa.php
+# php artisan migrate:refresh --path=database/migrations/2022_01_19_083043_roles_empresa.php
 php artisan migrate:refresh --path=database/migrations/2022_01_19_083053_roles_estudio.php
 php artisan migrate:refresh --path=database/migrations/2022_01_19_082914_empresa.php
 php artisan migrate:refresh --path=database/migrations/2022_01_19_083033_profesor.php
