@@ -1,5 +1,6 @@
-Habria que utilizar estos comandos en este orden:
+## Habria que utilizar estos comandos en este orden:
 
+* ¡Si la tabla materia, no se termina de migrar, vuelve a hacer la migracion!
 * php artisan migrate:refresh --path=database/migrations/2022_01_19_083043_roles_empresa.php
 * php artisan migrate:refresh --path=database/migrations/2022_01_19_083053_roles_estudio.php
 * php artisan migrate:refresh --path=database/migrations/2022_01_19_082914_empresa.php
@@ -19,6 +20,3 @@ Habria que utilizar estos comandos en este orden:
 * php artisan migrate:refresh --path=database/migrations/2022_01_19_082806_alumno_curso.php
 * php artisan migrate:refresh --path=database/migrations/2022_01_19_082818_alumno_materia.php
 * php artisan migrate:refresh --path=database/migrations/2022_01_19_212801_centro_jefe_estudios.php
-
-
-* ¡Si la tabla materia, no se termina de migrar, vuelve a hacer la migracion!
