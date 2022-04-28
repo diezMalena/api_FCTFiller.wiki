@@ -29,4 +29,13 @@ Como esto no se hizo al empezar la aplicación de 0, sino que ya contábamos con
 
 Para que estos cambios fueran masivos, se ejecutó esta nueva migration mediante el comando: 
 
-`php artisan migrate:refresh --path=[ruta relativa del archivo]` // ¿Especifico la ruta en la wiki?
+`php artisan migrate:refresh --path=[ruta relativa del archivo]` // ¿Especifico la ruta real del archivo?
+
+## Funciones CRUD de usuarios
+Dado que el registro de usuarios se había hecho en otras funcionalidades antes de implementar ésta, se crearon cuatro métodos básicos de CRUD para la nueva tabla _users_:
+* **C**reate: `addUser(Model $user, string $perfil)`
+* **R**ead: `getUser(string $email)`
+* **U**pdate: `updateUser(Model $user, string $email)`
+* **D**elete: `deleteUser(string $email)`
+
+// Explicar particularidades - uso de Model genéricos
