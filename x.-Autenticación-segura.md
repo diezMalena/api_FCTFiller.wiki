@@ -1,0 +1,32 @@
+# Autenticación segura
+## Situación inicial y objetivos
+Al inicio del desarrollo de la funcionalidad de autenticación segura, el proyecto contaba con una autenticación no segura (sin token) que comprobaba los datos de inicio de sesión en una _view_ de SQL, que aglutinaba los datos de todos los usuarios del sistema. Para añadir una capa de seguridad a nuestro sitio, es necesario que se implemente la autenticación mediante token.
+
+Para ello, se han utilizado las herramientas que ofrece Laravel, con objeto de facilitar el trabajo al equipo de desarrollo y ofrecer unos servicios más seguros a los usuarios.
+
+## Integración del Passport
+Passport es un paquete que permite gestionar la autenticación segura en Laravel de forma sencilla.
+
+// `composer require laravel/passport`
+// ¿Seguir tutorial que nos pasó Fernando o referenciarlo aquí?
+
+## Migración de _view_ a _users_
+Para poder implementar el token de autenticación de forma sencilla, Laravel ofrece el Model **User**, que cuenta con los atributos, características y métodos básicos de un usuario estándar de aplicación web. Entre otras cosas, permite dar la opción de recordar el token, guardándolo en la base de datos; y oculta este atributo y la contraseña por defecto.
+
+Dado que la estructura básica de **User** no era suficiente para la información que necesitábamos almacenar, se añadió el atributo _perfil_ al modelo, que indica si el usuario es alumno, profesor o trabajador de una empresa. Para trasladar estos cambios a la base de datos, se hubo de [crear una _migration_ específica](https://stackoverflow.com/questions/32624530/how-to-add-new-column-in-laravels-default-users-table):
+
+`php artisan make:migration add_new_fields_to_users_table`
+
+Dentro del archivo generado, se añadió el campo al Schema de la tabla:
+
+```php
+Schema::table('users', function (Blueprint $table) {
+    $table->string('perfil')->after('remember_token');
+});
+```
+
+Como esto no se hizo al empezar la aplicación de 0, sino que ya contábamos con los datos de los usuarios en una vista, se debía hacer un cambio más a la tabla: importar todos los datos de la _view_ a la tabla _users_. Para ello, se introdujo tras la definición de la tabla un insert masivo (con Query Builder), basándonos en la `SELECT` que generaba la vista.
+
+Para que estos cambios fueran masivos, se ejecutó esta nueva migration mediante el comando: 
+
+`php artisan migrate:refresh --path=[ruta relativa del archivo]` // ¿Especifico la ruta en la wiki?
