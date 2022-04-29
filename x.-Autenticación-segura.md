@@ -29,13 +29,15 @@ Como esto no se hizo al empezar la aplicación de 0, sino que ya contábamos con
 
 Para que estos cambios fueran masivos, se ejecutó esta nueva migration mediante el comando: 
 
-`php artisan migrate:refresh --path=[ruta relativa del archivo]` // ¿Especifico la ruta real del archivo?
+```bash php artisan migrate:refresh --path=database/migrations/2022_04_25_101906_add_new_fields_to_users_table.php ```
 
 ## Funciones CRUD de usuarios
 Dado que el registro de usuarios se había hecho en otras funcionalidades antes de implementar ésta, se crearon cuatro métodos básicos de CRUD para la nueva tabla _users_:
-* **C**reate: `addUser(Model $user, string $perfil)`
-* **R**ead: `getUser(string $email)`
-* **U**pdate: `updateUser(Model $user, string $email)`
-* **D**elete: `deleteUser(string $email)`
+* **C**reate (añadir): `addUser(Model $user, string $perfil)` - Devuelve un código estándar http.
+* **R**ead (obtener): `getUser(string $email)` - Devuelve un objeto tipo User o un código estándar http.
+* **U**pdate (modificar): `updateUser(Model $user, string $email)` - Devuelve un código estándar http.
+* **D**elete (eliminar): `deleteUser(string $email)` - Devuelve un código estándar http.
+
+Estos métodos se incluyen en la clase Auxiliar, dado que están planteados como de uso interno. Para facilitar la migración de esta funcionalidad, `addUser` y `updateUser` reciben un **Model** completo de tipo **Alumno**, **Profesor** o **Trabajador**, de forma que la implementación se pueda hacer en una sola línea de código. Esto es posible gracias a que los atributos necesarios para rellenar esta tabla tienen los mismos nombres en las tres tablas correspondientes.
 
 // Explicar particularidades - uso de Model genéricos
