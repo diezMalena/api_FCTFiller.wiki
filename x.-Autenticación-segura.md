@@ -29,7 +29,7 @@ Como esto no se hizo al empezar la aplicación de 0, sino que ya contábamos con
 
 Para que estos cambios fueran masivos, se ejecutó esta nueva migration mediante el comando: 
 
-```bash php artisan migrate:refresh --path=database/migrations/2022_04_25_101906_add_new_fields_to_users_table.php ```
+` php artisan migrate:refresh --path=database/migrations/2022_04_25_101906_add_new_fields_to_users_table.php`
 
 ## Funciones CRUD de usuarios
 Dado que el registro de usuarios se había hecho en otras funcionalidades antes de implementar ésta, se crearon cuatro métodos básicos de CRUD para la nueva tabla _users_:
