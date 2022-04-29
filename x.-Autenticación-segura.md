@@ -13,7 +13,25 @@ El proceso que se siguió para incluir Passport en nuestra API está contemplado
 2. En el archivo del proyecto **app/Providers/AppServiceProvider.php** introducimos dos líneas:
     ```php
     use Illuminate\Support\Facades\Schema; // En la parte superior del archivo, con las importaciones
+    
     Schema::defaultstringLength(191); // Dentro de la función boot()
+    ```
+3. Ejecutamos las migrations:
+    `php artisan migrate`
+   En caso de que haya error, es posible que el proyecto tenga almacenados archivos de migrations que se han eliminado y son inconsistentes. Para solucionarlo, habría que ejecutar el comando `composer dump autoload`
+4. Creamos las claves de encriptado:
+   `php artisan passport:install`
+5. Incluimos las funcionalidades de manejo de tokens al modelo **User**, incluyendo estas dos líneas:
+    ```php
+    use Laravel\Passport\HasApiTokens; // En la parte superior del archivo, con las importaciones. Eliminamos la línea de Sanctum
+
+    use HasApiTokens; // Lo añadimos junto a los demás "use"
+    ```
+6. Llamamos a las rutas de Passport en **app/Providers/AuthServiceProvider.php**. Descomentamos el interior del vector `$providers` y añadimoso las dos siguientes líneas al archivo:
+    ```php
+    use Laravel\Passport\Passport; // En la parte superior del archivo, con las importaciones
+
+    Passport::routes(); // Dentro del método boot(), debajo de lo que haya escrito
     ```
 
 ## Migración de _view_ a _users_
