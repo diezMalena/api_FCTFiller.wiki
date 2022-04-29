@@ -33,6 +33,20 @@ El proceso que se siguió para incluir Passport en nuestra API está contemplado
 
     Passport::routes(); // Dentro del método boot(), debajo de lo que haya escrito
     ```
+7. Configuramos el controlador en **config/auth.php**, añadiendo al valor de 'guards' la parte de 'api' del siguiente código:
+    ```php
+    'guards' => [
+        'web' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
+        'api' => [
+            'driver' => 'passport',
+            'provider' => 'users',
+            'hash' => false,
+        ],
+    ],
+    ```
 
 ## Migración de _view_ a _users_
 Para poder implementar el token de autenticación de forma sencilla, Laravel ofrece el Model **User**, que cuenta con los atributos, características y métodos básicos de un usuario estándar de aplicación web. Entre otras cosas, permite dar la opción de recordar el token, guardándolo en la base de datos; y oculta este atributo y la contraseña por defecto.
