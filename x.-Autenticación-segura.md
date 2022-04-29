@@ -1,15 +1,18 @@
 # Autenticación segura
-## Situación inicial y objetivos
+## Servidor
+### Situación inicial y objetivos
 Al inicio del desarrollo de la funcionalidad de autenticación segura, el proyecto contaba con una autenticación no segura (sin token) que comprobaba los datos de inicio de sesión en una _view_ de SQL, que aglutinaba los datos de todos los usuarios del sistema. Para añadir una capa de seguridad a nuestro sitio, es necesario que se implemente la autenticación mediante token.
 
 Para ello, se han utilizado las herramientas que ofrece Laravel, con objeto de facilitar el trabajo al equipo de desarrollo y ofrecer unos servicios más seguros a los usuarios.
 
-## Integración del Passport
+### Integración del Passport
 Passport es un paquete que permite gestionar la autenticación segura en Laravel de forma sencilla. Se eligió esta tecnología en lugar de Sanctum ya que Passport es más segura y nos permite gestionar los token bearer, lo cual nos facilita las cosas del lado del cliente con Angular.
 
 El proceso que se siguió para incluir Passport en nuestra API está contemplado en [este tutorial](https://dev.to/kingsconsult/how-to-create-a-secure-crud-restful-api-in-laravel-8-and-7-using-laravel-passport-31fh). En resumen, se hizo lo siguiente:
 1. Incorporación del paquete al proyecto. Se ejecuta el siguiente comando en la carpeta del proyecto:
-    `composer require laravel/passport`
+    ```bash
+    composer require laravel/passport
+    ```
 2. En el archivo del proyecto **app/Providers/AppServiceProvider.php** introducimos dos líneas:
     ```php
     use Illuminate\Support\Facades\Schema; // En la parte superior del archivo, con las importaciones
@@ -17,10 +20,14 @@ El proceso que se siguió para incluir Passport en nuestra API está contemplado
     Schema::defaultstringLength(191); // Dentro de la función boot()
     ```
 3. Ejecutamos las migrations:
-    `php artisan migrate`
+    ```bash
+    php artisan migrate
+    ```
    En caso de que haya error, es posible que el proyecto tenga almacenados archivos de migrations que se han eliminado y son inconsistentes. Para solucionarlo, habría que ejecutar el comando `composer dump autoload`
 4. Creamos las claves de encriptado:
-   `php artisan passport:install`
+    ```bash
+    php artisan passport:install
+    ```
 5. Incluimos las funcionalidades de manejo de tokens al modelo **User**, incluyendo estas dos líneas:
     ```php
     use Laravel\Passport\HasApiTokens; // En la parte superior del archivo, con las importaciones. Eliminamos la línea de Sanctum
@@ -48,7 +55,7 @@ El proceso que se siguió para incluir Passport en nuestra API está contemplado
     ],
     ```
 
-## Migración de _view_ a _users_
+### Migración de _view_ a _users_
 Para poder implementar el token de autenticación de forma sencilla, Laravel ofrece el Model **User**, que cuenta con los atributos, características y métodos básicos de un usuario estándar de aplicación web. Entre otras cosas, permite dar la opción de recordar el token, guardándolo en la base de datos; y oculta este atributo y la contraseña por defecto.
 
 Dado que la estructura básica de **User** no era suficiente para la información que necesitábamos almacenar, se añadió el atributo _perfil_ al modelo, que indica si el usuario es alumno, profesor o trabajador de una empresa. Para trasladar estos cambios a la base de datos, se hubo de [crear una _migration_ específica](https://stackoverflow.com/questions/32624530/how-to-add-new-column-in-laravels-default-users-table):
@@ -69,7 +76,7 @@ Para que estos cambios fueran masivos, se ejecutó esta nueva migration mediante
 
 `php artisan migrate:refresh --path=database/migrations/2022_04_25_101906_add_new_fields_to_users_table.php`
 
-## Funciones CRUD de usuarios
+### Funciones CRUD de usuarios
 Dado que el registro de usuarios se había hecho en otras funcionalidades antes de implementar ésta, se crearon cuatro métodos básicos de CRUD para la nueva tabla _users_:
 * **C**reate (añadir): `addUser(Model $user, string $perfil)` - Devuelve un código estándar http.
 * **R**ead (obtener): `getUser(string $email)` - Devuelve un objeto tipo User o un código estándar http.
@@ -77,3 +84,5 @@ Dado que el registro de usuarios se había hecho en otras funcionalidades antes 
 * **D**elete (eliminar): `deleteUser(string $email)` - Devuelve un código estándar http.
 
 Estos métodos se incluyen en la clase Auxiliar, dado que están planteados como de uso interno. Para facilitar la migración de esta funcionalidad, `addUser` y `updateUser` reciben un **Model** completo de tipo **Alumno**, **Profesor** o **Trabajador**, de forma que la implementación se pueda hacer en una sola línea de código. Esto es posible gracias a que los atributos necesarios para rellenar esta tabla tienen los mismos nombres en las tres tablas correspondientes.
+
+## Cliente
