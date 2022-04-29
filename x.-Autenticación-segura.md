@@ -5,7 +5,7 @@ Al inicio del desarrollo de la funcionalidad de autenticación segura, el proyec
 
 Para ello, se han utilizado las herramientas que ofrece Laravel, con objeto de facilitar el trabajo al equipo de desarrollo y ofrecer unos servicios más seguros a los usuarios.
 
-### Integración del Passport
+### Integración de Passport
 Passport es un paquete que permite gestionar la autenticación segura en Laravel de forma sencilla. Se eligió esta tecnología en lugar de Sanctum ya que Passport es más segura y nos permite gestionar los token bearer, lo cual nos facilita las cosas del lado del cliente con Angular.
 
 El proceso que se siguió para incluir Passport en nuestra API está contemplado en [este tutorial](https://dev.to/kingsconsult/how-to-create-a-secure-crud-restful-api-in-laravel-8-and-7-using-laravel-passport-31fh). En resumen, se hizo lo siguiente:
