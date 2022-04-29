@@ -5,10 +5,16 @@ Al inicio del desarrollo de la funcionalidad de autenticación segura, el proyec
 Para ello, se han utilizado las herramientas que ofrece Laravel, con objeto de facilitar el trabajo al equipo de desarrollo y ofrecer unos servicios más seguros a los usuarios.
 
 ## Integración del Passport
-Passport es un paquete que permite gestionar la autenticación segura en Laravel de forma sencilla.
+Passport es un paquete que permite gestionar la autenticación segura en Laravel de forma sencilla. Se eligió esta tecnología en lugar de Sanctum ya que Passport es más segura y nos permite gestionar los token bearer, lo cual nos facilita las cosas del lado del cliente con Angular.
 
-// `composer require laravel/passport`
-// ¿Seguir tutorial que nos pasó Fernando o referenciarlo aquí?
+El proceso que se siguió para incluir Passport en nuestra API está contemplado en [este tutorial](https://dev.to/kingsconsult/how-to-create-a-secure-crud-restful-api-in-laravel-8-and-7-using-laravel-passport-31fh). En resumen, se hizo lo siguiente:
+1. Incorporación del paquete al proyecto. Se ejecuta el siguiente comando en la carpeta del proyecto:
+    `composer require laravel/passport`
+2. En el archivo del proyecto **app/Providers/AppServiceProvider.php** introducimos dos líneas:
+    ```php
+    use Illuminate\Support\Facades\Schema; // En la parte superior del archivo, con las importaciones
+    Schema::defaultstringLength(191); // Dentro de la función boot()
+    ```
 
 ## Migración de _view_ a _users_
 Para poder implementar el token de autenticación de forma sencilla, Laravel ofrece el Model **User**, que cuenta con los atributos, características y métodos básicos de un usuario estándar de aplicación web. Entre otras cosas, permite dar la opción de recordar el token, guardándolo en la base de datos; y oculta este atributo y la contraseña por defecto.
@@ -29,7 +35,7 @@ Como esto no se hizo al empezar la aplicación de 0, sino que ya contábamos con
 
 Para que estos cambios fueran masivos, se ejecutó esta nueva migration mediante el comando: 
 
-` php artisan migrate:refresh --path=database/migrations/2022_04_25_101906_add_new_fields_to_users_table.php`
+`php artisan migrate:refresh --path=database/migrations/2022_04_25_101906_add_new_fields_to_users_table.php`
 
 ## Funciones CRUD de usuarios
 Dado que el registro de usuarios se había hecho en otras funcionalidades antes de implementar ésta, se crearon cuatro métodos básicos de CRUD para la nueva tabla _users_:
@@ -39,5 +45,3 @@ Dado que el registro de usuarios se había hecho en otras funcionalidades antes 
 * **D**elete (eliminar): `deleteUser(string $email)` - Devuelve un código estándar http.
 
 Estos métodos se incluyen en la clase Auxiliar, dado que están planteados como de uso interno. Para facilitar la migración de esta funcionalidad, `addUser` y `updateUser` reciben un **Model** completo de tipo **Alumno**, **Profesor** o **Trabajador**, de forma que la implementación se pueda hacer en una sola línea de código. Esto es posible gracias a que los atributos necesarios para rellenar esta tabla tienen los mismos nombres en las tres tablas correspondientes.
-
-// Explicar particularidades - uso de Model genéricos
