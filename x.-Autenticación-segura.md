@@ -23,7 +23,7 @@ El proceso que se siguió para incluir Passport en nuestra API está contemplado
 
     `php artisan migrate`
 
-   En caso de que haya error, es posible que el proyecto tenga almacenados archivos de migrations que se han eliminado y son inconsistentes. Para solucionarlo, habría que ejecutar el comando `composer dump autoload`
+   En caso de que haya error, es posible que el proyecto tenga almacenados archivos de migrations que se han eliminado y son inconsistentes. Para solucionarlo, habría que ejecutar el comando `composer dump-autoload`
 
 4. Creamos las claves de encriptado:
 
