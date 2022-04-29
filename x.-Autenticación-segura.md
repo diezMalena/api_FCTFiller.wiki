@@ -10,9 +10,9 @@ Passport es un paquete que permite gestionar la autenticación segura en Laravel
 
 El proceso que se siguió para incluir Passport en nuestra API está contemplado en [este tutorial](https://dev.to/kingsconsult/how-to-create-a-secure-crud-restful-api-in-laravel-8-and-7-using-laravel-passport-31fh). En resumen, se hizo lo siguiente:
 1. Incorporación del paquete al proyecto. Se ejecuta el siguiente comando en la carpeta del proyecto:
-    ```bash
-    composer require laravel/passport
-    ```
+
+    `composer require laravel/passport`
+
 2. En el archivo del proyecto **app/Providers/AppServiceProvider.php** introducimos dos líneas:
     ```php
     use Illuminate\Support\Facades\Schema; // En la parte superior del archivo, con las importaciones
@@ -20,14 +20,15 @@ El proceso que se siguió para incluir Passport en nuestra API está contemplado
     Schema::defaultstringLength(191); // Dentro de la función boot()
     ```
 3. Ejecutamos las migrations:
-    ```bash
-    php artisan migrate
-    ```
+
+    `php artisan migrate`
+
    En caso de que haya error, es posible que el proyecto tenga almacenados archivos de migrations que se han eliminado y son inconsistentes. Para solucionarlo, habría que ejecutar el comando `composer dump autoload`
+
 4. Creamos las claves de encriptado:
-    ```bash
-    php artisan passport:install
-    ```
+
+    `php artisan passport:install`
+
 5. Incluimos las funcionalidades de manejo de tokens al modelo **User**, incluyendo estas dos líneas:
     ```php
     use Laravel\Passport\HasApiTokens; // En la parte superior del archivo, con las importaciones. Eliminamos la línea de Sanctum
