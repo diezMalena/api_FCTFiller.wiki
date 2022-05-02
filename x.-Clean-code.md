@@ -42,6 +42,7 @@ Sería conveniente picar código teniendo en cuenta unos mínimos:
 * No dejar más de dos líneas vacías consecutivas.
 * Dejar un espacio entre la declaración de una función y la llave, o un salto de línea.
 * Dejar un espacio antes y después de expresiones de asignación de variables (`=`) y operaciones booleanas (`===`, `>`, `&&`...).
+* Dejar una línea vacía entre agrupaciones de código o bloques diferenciados.
 * Si se declaran varias variables al inicio de una función o estructura, ponerlas al principio y separarlas del resto del código con un salto de línea.
 
 ## Agrupación de métodos (y código) por funcionalidad: #region y #endregion
@@ -51,15 +52,31 @@ En cualquier proyecto mínimamente extenso, es importante agrupar los métodos s
 ### PHP
 En la parte del servidor, pondremos énfasis agrupando el código de dos tipos de archivos: los **Controladores** y **el archivo de rutas (api.php)**.
 
-Empezando por el último, que es el más sencillo, se agruparán las rutas por funcionalidad, utilizando la función `Route::group(...)` de Laravel. Se deberán aplicar los middleware correspondientes a cada grupo (`Cors` invariablemente). Sobre la agrupación, deberá ponerse un decorador que explique qué funcionalidad se está agrupando:
+Empezando por api.php, que es el más sencillo:
+* Se agruparán las rutas por perfil (o funcionalidad, si no se asocian a ningún perfil), utilizando la función `Route::group(...)` de Laravel.
+* Se deberán aplicar los middleware correspondientes a cada grupo (`Cors` invariablemente).
+* Si es necesario, se aplicará un prefijo.
+* Sobre la agrupación, deberá ponerse un decorador que detalle de qué perfil son las rutas que se están agrupando.
+* Dentro de la agrupación, se colocará un decorador que delimite un subgrupo de rutas por funcionalidad.
 ```php
 /*
 |--------------------------------------------------------------------------
-| Rutas de autenticación
+| Rutas para los perfiles de jefatura
 |--------------------------------------------------------------------------
 */
-Route::group(['middleware' => ['Cors']], function () {
-    Route::post('/login', [ControladorGenerico::class, 'login']);
+Route::group(['prefix' => 'jefatura', 'middleware' => ['Cors', 'auth:api']], function () {
+    /*******************************SUBIDA CSV*******************************/
+    Route::post('recibirCSV', [ControladorJefatura::class, 'recibirCSV']);
+    /************************************************************************/
+
+    /******************************CRUD ALUMNOS******************************/
+    Route::get('/listarAlumnos/{dni_logueado}', [ControladorJefatura::class, 'listarAlumnos']);
+    Route::get('/verAlumno/{dni_alumno}', [ControladorJefatura::class, 'verAlumno']);
+    Route::post('/addAlumno', [ControladorJefatura::class, 'addAlumno']);
+    Route::put('/modificarAlumno', [ControladorJefatura::class, 'modificarAlumno']);
+    Route::delete('/eliminarAlumno/{dni_alumno}', [ControladorJefatura::class, 'eliminarAlumno']);
+    Route::get('/listarGrupos', [ControladorJefatura::class, 'listarGrupos']);
+    /************************************************************************/
 });
 ```
-Cosas
+En caso de que 
