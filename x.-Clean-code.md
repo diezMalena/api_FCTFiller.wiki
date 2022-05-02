@@ -53,8 +53,12 @@ En la parte del servidor, pondremos énfasis agrupando el código de dos tipos d
 
 Empezando por el último, que es el más sencillo, se agruparán las rutas por funcionalidad, utilizando la función `Route::group(...)` de Laravel. Se deberán aplicar los middleware correspondientes a cada grupo (`Cors` invariablemente) y, a ser posible, un prefijo.
 Sobre la agrupación, deberá ponerse un decorador que explique qué funcionalidad se está agrupando:
-    
     ```php
+    /*
+    |--------------------------------------------------------------------------
+    | Rutas de autenticación
+    |--------------------------------------------------------------------------
+    */
     Route::group(['middleware' => ['Cors']], function () {
         Route::post('/login', [ControladorGenerico::class, 'login']);
     });
