@@ -49,15 +49,16 @@ Sería conveniente picar código teniendo en cuenta unos mínimos:
 En cualquier proyecto mínimamente extenso, es importante agrupar los métodos según la funcionalidad a la que están asociados, de forma que se mantenga cierto orden y el código sea más fácil de explorar. La estructura `#region ... #endregion` está presente en muchos lenguajes de programación y de marcas actuales, y nos permite agrupar código bajo un título para contraerlo o visualizarlo a conveniencia en los editores de código.
 
 **Se debe agrupar el código, usando `#region ... #endregion`, en los tres lenguajes en los que está escrito el proyecto**: php, js y html
-### PHP
+### PHP - Laravel
 En la parte del servidor, pondremos énfasis agrupando el código de dos tipos de archivos: los **Controladores** y **el archivo de rutas (api.php)**.
 
 Empezando por api.php, que es el más sencillo:
 * Se agruparán las rutas por perfil (o funcionalidad, si no se asocian a ningún perfil), utilizando la función `Route::group(...)` de Laravel.
-* Se deberán aplicar los middleware correspondientes a cada grupo (`Cors` invariablemente).
 * Si es necesario, se aplicará un prefijo.
+* Se deberán aplicar los middleware correspondientes a cada grupo (`Cors` 
 * Sobre la agrupación, deberá ponerse un decorador que detalle de qué perfil son las rutas que se están agrupando.
 * Dentro de la agrupación, se colocará un decorador que delimite un subgrupo de rutas por funcionalidad.
+* Ejemplo:
 ```php
 /*
 |--------------------------------------------------------------------------
@@ -79,4 +80,16 @@ Route::group(['prefix' => 'jefatura', 'middleware' => ['Cors', 'auth:api']], fun
     /************************************************************************/
 });
 ```
-En caso de que 
+
+En cuanto a los métodos de los **Controladores**, se agruparán por funcionalidad usando la estructura `#region ... #endregion`. Si dicha funcionalidad tiene métodos similares (por ejemplo, un CRUD que tenga varios métodos para obtener registros o una funcionalidad que tenga métodos principales y métodos auxiliares), se subdividirá usando la misma estructura.
+
+En nuestro caso, además de esta estructura, deberemos colocar un decorador antes y otro después de la región:
+```php
+/***********************************************************************/
+#region Nombre de la agrupación
+public function hacerAlgo() { ... }
+
+public function hacerOtraCosa() { ... }
+#endregion
+/***********************************************************************/
+### 
