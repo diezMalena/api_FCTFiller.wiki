@@ -52,9 +52,8 @@ En cualquier proyecto mínimamente extenso, es importante agrupar los métodos s
 En la parte del servidor, pondremos énfasis agrupando el código de dos tipos de archivos: los **Controladores** y **el archivo de rutas (api.php)**.
 
 Empezando por el último, que es el más sencillo, se agruparán las rutas por funcionalidad, utilizando la función `Route::group(...)` de Laravel. Se deberán aplicar los middleware correspondientes a cada grupo (`Cors` invariablemente) y, a ser posible, un prefijo.
-Sobre la agrupación, deberá ponerse un decorador que explique qué funcionalidad se está agrupando.
-    
-```php
+Sobre la agrupación, deberá ponerse un decorador que explique qué funcionalidad se está  
+    ```php
     /*
     |--------------------------------------------------------------------------
     | Rutas de autenticación
@@ -63,4 +62,4 @@ Sobre la agrupación, deberá ponerse un decorador que explique qué funcionalid
     Route::group(['middleware' => ['Cors']], function () {
         Route::post('/login', [ControladorGenerico::class, 'login']);
     });
-```
+    ```
