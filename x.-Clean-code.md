@@ -120,8 +120,8 @@ La agrupación de bloques de código similares en Angular afecta a dos tipos de 
 
 ### HTML5
 En el caso de los archivos de la vista de cada componente (`.component.html`), la agurpación varía ligeramente.
-* Las regiones de código diferenciadas se comentarán haciendo uso de los comentarios típicos de HTML (`<!-- Comentario -->`)
-* Cuando la región esté englobada dentro de una sola etiqueta, se colocará el comentario sobre ella:
+* Los bloques de código diferenciadas se comentarán haciendo uso de los comentarios típicos de HTML.
+* Cuando el bloque esté englobado dentro de una sola etiqueta, se colocará el comentario sobre él:
     ```html
     <!-- Títulos de las secciones -->
     <div class="row">
@@ -132,7 +132,7 @@ En el caso de los archivos de la vista de cada componente (`.component.html`), l
         </div>
     </div>
     ```
-* Cuando la región esté englobada en dos o más etiquetas hermanas, se hará una región:
+* Cuando el bloque esté englobado en dos o más etiquetas hermanas, se hará una región:
     ```html
     <!-- #region Títulos de las secciones -->
     <div class="row">
