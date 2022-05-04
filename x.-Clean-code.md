@@ -96,6 +96,50 @@ En la parte del servidor, pondremos énfasis agrupando el código de dos tipos d
     ```
 
 ### JavaScript - Angular
-La agrupación de bloques de código similares en Angular afecta a dos tipos de ficheros: los archivos de servicios (`.service.ts`) y los TypeScript de los componentes (`.component.ts`).
+En JavaScript, para establecer una región, se deben poner dos barras (un comentario, `//`) antes de declarar y finalizar la región:
+```ts
+/***********************************************************************/
+//#region Funcionalidad 1
+hacerAlgo() { ... }
 
-Los archivos de servicios
+hacerOtraCosa() { ... }
+//#endregion
+/***********************************************************************/
+```
+
+La agrupación de bloques de código similares en Angular afecta a dos tipos de ficheros: **los archivos de servicios (`.service.ts`) y los TypeScript de los componentes (`.component.ts`)**.
+
+* **Archivos de servicios**: el código se agrupa por funcionalidades de la misma forma que en el código de la API. Si el código es escaso, no es necesario agruparlo por regiones.
+* **TypeScript de los componentes**: también agrupamos el código por funcionalidades y subfuncionalidades. Se pueden añadir las regiones y subregiones necesarias para agrupar el código, aunque contamos con algunas regiones típicas:
+    + Inicialización de variables (y formulario): contiene la declaración de variables, el constructor y el `ngOnInit()`. Esta región está presente en todos los archivos de componente. Si el componente tiene formulario, su inicialización se engloba dentro.
+    + Gestión del formulario: contiene los métodos que gestionan el formulario (`get()`, `onSubmit()`...).
+    + Gestión de datatables: contiene los métodos relacionados con las datatables.
+    + Servicios - Peticiones al servidor: contiene los métodos que hacen peticiones a la API mediante llamadas a los archivos de servicios.
+    + Invocación de modales: contiene los métodos que invocan modales y cuadros de diálogo.
+    + Funciones auxiliares: contiene funciones auxiliares.
+
+### HTML5
+En el caso de los archivos de la vista de cada componente (`.component.html`), la agurpación varía ligeramente.
+* Las regiones de código diferenciadas se comentarán haciendo uso de los comentarios típicos de HTML (`<!-- Comentario -->`)
+* Cuando la región esté englobada dentro de una sola etiqueta, se colocará el comentario sobre ella:
+    ```html
+    <!-- Títulos de las secciones -->
+    <div class="row">
+        <div class="page-header d-flex justify-content-between pb-3">
+            <h1 class="h2">Seguimiento de prácticas</h1>
+            <button type="button" class="btn btn-outline-default mr-2" placement="left"
+            ngbTooltip="Haga clic para acceder a la ayuda de esta sección" (click)="abrirAyuda()">?</button>
+        </div>
+    </div>
+    ```
+* Cuando la región esté englobada en dos o más etiquetas hermanas, se hará una región:
+    ```html
+    <!-- #region Títulos de las secciones -->
+    <div class="row">
+        ...
+    </div>
+    <div class="row">
+        ...
+    </div>
+    <!-- #endregion -->
+    ```
