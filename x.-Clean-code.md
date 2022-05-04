@@ -50,46 +50,52 @@ En cualquier proyecto mínimamente extenso, es importante agrupar los métodos s
 
 **Se debe agrupar el código, usando `#region ... #endregion`, en los tres lenguajes en los que está escrito el proyecto**: php, js y html
 ### PHP - Laravel
-En la parte del servidor, pondremos énfasis agrupando el código de dos tipos de archivos: los **Controladores** y **el archivo de rutas (api.php)**.
+En la parte del servidor, pondremos énfasis agrupando el código de dos tipos de archivos: **el archivo de rutas (api.php)** y los **Controladores**.
 
-Empezando por api.php, que es el más sencillo:
-* Se agruparán las rutas por perfil (o funcionalidad, si no se asocian a ningún perfil), utilizando la función `Route::group(...)` de Laravel.
-* Si es necesario, se aplicará un prefijo.
-* Se deberán aplicar los middleware correspondientes a cada grupo (`Cors` 
-* Sobre la agrupación, deberá ponerse un decorador que detalle de qué perfil son las rutas que se están agrupando.
-* Dentro de la agrupación, se colocará un decorador que delimite un subgrupo de rutas por funcionalidad.
-* Ejemplo:
-```php
-/*
-|--------------------------------------------------------------------------
-| Rutas para los perfiles de jefatura
-|--------------------------------------------------------------------------
-*/
-Route::group(['prefix' => 'jefatura', 'middleware' => ['Cors', 'auth:api']], function () {
-    /*******************************SUBIDA CSV*******************************/
-    Route::post('recibirCSV', [ControladorJefatura::class, 'recibirCSV']);
-    /************************************************************************/
+* Empezando por **api.php**:
+    + Se agruparán las rutas por perfil (o funcionalidad, si no se asocian a ningún perfil), utilizando la función `Route::group(...)` de Laravel.
+    + Si es necesario, se aplicará un prefijo.
+    + Se deberán aplicar los middleware correspondientes a cada grupo (`Cors` invariablemente) 
+    + Sobre la agrupación, deberá ponerse un decorador que detalle de qué perfil son las rutas que se están agrupando.
+    + Dentro de la agrupación, se colocará un decorador que delimite un subgrupo de rutas por funcionalidad.
+    + Ejemplo:
+    ```php
+    /*
+    |--------------------------------------------------------------------------
+    | Rutas para los perfiles de jefatura
+    |--------------------------------------------------------------------------
+    */
+    Route::group(['prefix' => 'jefatura', 'middleware' => ['Cors', 'auth:api']], function () {
+        /*******************************SUBIDA CSV*******************************/
+        Route::post('recibirCSV', [ControladorJefatura::class, 'recibirCSV']);
+        /************************************************************************/
+        
+        /******************************CRUD ALUMNOS******************************/
+        Route::get('/listarAlumnos/{dni_logueado}', [ControladorJefatura::class, 'listarAlumnos']);
+        Route::get('/verAlumno/{dni_alumno}', [ControladorJefatura::class, 'verAlumno']);
+        Route::post('/addAlumno', [ControladorJefatura::class, 'addAlumno']);
+        Route::put('/modificarAlumno', [ControladorJefatura::class, 'modificarAlumno']);
+        Route::delete('/eliminarAlumno/{dni_alumno}', [ControladorJefatura::class, 'eliminarAlumno']);
+        Route::get('/listarGrupos', [ControladorJefatura::class, 'listarGrupos']);
+        /************************************************************************/
+    });
+    ```
 
-    /******************************CRUD ALUMNOS******************************/
-    Route::get('/listarAlumnos/{dni_logueado}', [ControladorJefatura::class, 'listarAlumnos']);
-    Route::get('/verAlumno/{dni_alumno}', [ControladorJefatura::class, 'verAlumno']);
-    Route::post('/addAlumno', [ControladorJefatura::class, 'addAlumno']);
-    Route::put('/modificarAlumno', [ControladorJefatura::class, 'modificarAlumno']);
-    Route::delete('/eliminarAlumno/{dni_alumno}', [ControladorJefatura::class, 'eliminarAlumno']);
-    Route::get('/listarGrupos', [ControladorJefatura::class, 'listarGrupos']);
-    /************************************************************************/
-});
-```
+* En cuanto a los métodos de los **Controladores**:
+    + **Se agruparán por funcionalidad usando la estructura `#region ... #endregion`**.
+    + Si dicha funcionalidad tiene métodos similares (por ejemplo, un CRUD que tenga varios métodos para obtener registros o una funcionalidad que tenga métodos principales y métodos auxiliares), se subdividirá usando la misma estructura.
+    + En nuestro caso, además de esta estructura, **deberemos colocar un decorador antes y otro después de la región**.
+    ```php
+    /***********************************************************************/
+    #region Nombre de la agrupación
+    public function hacerAlgo() { ... }
+    
+    public function hacerOtraCosa() { ... }
+    #endregion
+    /***********************************************************************/
+    ```
 
-En cuanto a los métodos de los **Controladores**, se agruparán por funcionalidad usando la estructura `#region ... #endregion`. Si dicha funcionalidad tiene métodos similares (por ejemplo, un CRUD que tenga varios métodos para obtener registros o una funcionalidad que tenga métodos principales y métodos auxiliares), se subdividirá usando la misma estructura.
+### JavaScript - Angular
+La agrupación de bloques de código similares en Angular afecta a dos tipos de ficheros: los archivos de servicios (`.service.ts`) y los TypeScript de los componentes (`.component.ts`).
 
-En nuestro caso, además de esta estructura, deberemos colocar un decorador antes y otro después de la región:
-```php
-/***********************************************************************/
-#region Nombre de la agrupación
-public function hacerAlgo() { ... }
-
-public function hacerOtraCosa() { ... }
-#endregion
-/***********************************************************************/
-```
+Los archivos de servicios
