@@ -8,7 +8,7 @@ Para ello, se han utilizado las herramientas que ofrece Laravel, con objeto de f
 ### Integración de Passport
 Passport es un paquete que permite gestionar la autenticación segura en Laravel de forma sencilla. Se eligió esta tecnología en lugar de Sanctum ya que Passport es más segura y nos permite gestionar los token bearer, lo cual nos facilita las cosas del lado del cliente con Angular.
 
-El proceso que se siguió para incluir Passport en nuestra API está contemplado en [este tutorial](https://dev.to/kingsconsult/how-to-create-a-secure-crud-restful-api-in-laravel-8-and-7-using-laravel-passport-31fh). En resumen, se hizo lo siguiente:
+El proceso que se siguió para incluir Passport en nuestra API está contemplado en [este tutorial](https://dev.to/kingsconsult/how-to-create-a-secure-crud-restful-api-in-laravel-8-and-7-using-laravel-passport-31fh), complementado con la [documentación oficial de Laravel 8](https://laravel.com/docs/8.x/passport#managing-clients). En resumen, se hizo lo siguiente:
 1. Incorporación del paquete al proyecto. Se ejecuta el siguiente comando en la carpeta del proyecto:
 
     `composer require laravel/passport`
@@ -55,6 +55,9 @@ El proceso que se siguió para incluir Passport en nuestra API está contemplado
         ],
     ],
     ```
+8. Por último, añadimos las URL de los clientes que podrían acceder a nuestra API, esto es: sólo clientes en el localhost.
+    
+    `php artisan passport:client http://localhost:4200,http://localhost:80,http://localhost:443,http://localhost`
 
 ### Migración de _view_ a _users_
 Para poder implementar el token de autenticación de forma sencilla, Laravel ofrece el Model **User**, que cuenta con los atributos, características y métodos básicos de un usuario estándar de aplicación web. Entre otras cosas, permite dar la opción de recordar el token, guardándolo en la base de datos; y oculta este atributo y la contraseña por defecto.
