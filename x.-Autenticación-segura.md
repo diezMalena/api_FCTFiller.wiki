@@ -55,9 +55,7 @@ El proceso que se siguió para incluir Passport en nuestra API está contemplado
         ],
     ],
     ```
-8. Por último, añadimos las URL de los clientes que podrían acceder a nuestra API, esto es: sólo clientes en el localhost.
-    
-    `php artisan passport:client http://localhost:4200,http://localhost:80,http://localhost:443,http://localhost`
+// 8. Por último, añadimos las URL de los clientes que podrían acceder a nuestra API, esto es: sólo clientes en el localhost.
 
 ### Migración de _view_ a _users_
 Para poder implementar el token de autenticación de forma sencilla, Laravel ofrece el Model **User**, que cuenta con los atributos, características y métodos básicos de un usuario estándar de aplicación web. Entre otras cosas, permite dar la opción de recordar el token, guardándolo en la base de datos; y oculta este atributo y la contraseña por defecto.
