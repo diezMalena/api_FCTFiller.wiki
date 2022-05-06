@@ -60,7 +60,7 @@ El proceso que se siguió para incluir Passport en nuestra API está contemplado
 ### Migración de _view_ a _users_
 Para poder implementar el token de autenticación de forma sencilla, Laravel ofrece el Model **User**, que cuenta con los atributos, características y métodos básicos de un usuario estándar de aplicación web. Entre otras cosas, permite dar la opción de recordar el token, guardándolo en la base de datos; y oculta este atributo y la contraseña por defecto.
 
-Dado que la estructura básica de **User** no era suficiente para la información que necesitábamos almacenar, se añadió el atributo _perfil_ al modelo, que indica si el usuario es alumno, profesor o trabajador de una empresa. Para trasladar estos cambios a la base de datos, se hubo de [crear una _migration_ específica](https://stackoverflow.com/questions/32624530/how-to-add-new-column-in-laravels-default-users-table):
+Dado que la estructura básica de **User** no era suficiente para la información que necesitábamos almacenar, se añadió el atributo _tipo_ al modelo, que indica si el usuario es alumno, profesor o trabajador de una empresa. Para trasladar estos cambios a la base de datos, se hubo de [crear una _migration_ específica](https://stackoverflow.com/questions/32624530/how-to-add-new-column-in-laravels-default-users-table):
 
 `php artisan make:migration add_new_fields_to_users_table`
 
@@ -68,7 +68,7 @@ Dentro del archivo generado, se añadió el campo al Schema de la tabla:
 
 ```php
 Schema::table('users', function (Blueprint $table) {
-    $table->string('perfil')->after('remember_token');
+    $table->string('tipo')->after('remember_token');
 });
 ```
 
