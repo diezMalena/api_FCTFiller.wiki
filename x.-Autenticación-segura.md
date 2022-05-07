@@ -55,7 +55,6 @@ El proceso que se siguió para incluir Passport en nuestra API está contemplado
         ],
     ],
     ```
-// 8. Por último, añadimos las URL de los clientes que podrían acceder a nuestra API, esto es: sólo clientes en el localhost.
 
 ### Migración de _view_ a _users_
 Para poder implementar el token de autenticación de forma sencilla, Laravel ofrece el Model **User**, que cuenta con los atributos, características y métodos básicos de un usuario estándar de aplicación web. Entre otras cosas, permite dar la opción de recordar el token, guardándolo en la base de datos; y oculta este atributo y la contraseña por defecto.
@@ -78,6 +77,19 @@ Para que estos cambios fueran masivos, se ejecutó esta nueva migration mediante
 
 `php artisan migrate:refresh --path=database/migrations/2022_04_25_101906_add_new_fields_to_users_table.php`
 
+### Login
+Ahora podemos hacer el método de login en el servidor. La integración del modelo **User** nos permite hacer la comprobación del usuario de forma muy sencilla:
+```php
+if (!auth()->attempt($loginData)) {
+    return response()->json(['message' => 'Login incorrecto'], 400);
+```
+Asimismo, podemos extraer el modelo del usuario y generar el token con dos líneas de código. Después, el usuario que enviamos en la respuesta junto con el token se extrae mediante un método auxiliar ya presente en la aplicación, que construye un objeto con los datos del usuario que necesita el cliente.
+```php
+$user = auth()->user();
+$token = $user->createToken('authToken')->accessToken;
+$usuario = Auxiliar::getDatosUsuario($user);
+```
+
 ### Funciones CRUD de usuarios
 Dado que el registro de usuarios se había hecho en otras funcionalidades antes de implementar ésta, se crearon cuatro métodos básicos de CRUD para la nueva tabla _users_:
 * **C**reate (añadir): `addUser(Model $user, string $perfil)` - Devuelve un código estándar http.
@@ -88,3 +100,14 @@ Dado que el registro de usuarios se había hecho en otras funcionalidades antes 
 Estos métodos se incluyen en la clase Auxiliar, dado que están planteados como de uso interno. Para facilitar la migración de esta funcionalidad, `addUser` y `updateUser` reciben un **Model** completo de tipo **Alumno**, **Profesor** o **Trabajador**, de forma que la implementación se pueda hacer en una sola línea de código. Esto es posible gracias a que los atributos necesarios para rellenar esta tabla tienen los mismos nombres en las tres tablas correspondientes.
 
 ## Cliente
+### Guardado del usuario y el token en sesión
+Para guardar, obtener y eliminar el usuario y el token de sesión se usan los métodos del servicio auxiliar `LoginStorageService`:
+* **Usuario**: `setUser(user: Usuario)`, `getUser()`, `removeUser()` para guardar, obtener y eliminar el usuario de la sesión, respectivamente.
+* **Token**: `setTokenSession(access_token: string)`, `getTokenFromSession()`, `removeToken()` para guardar, obtener y eliminar el token de la sesión, respectivamente.
+* Ambos: `setUserWithToken(user: Usuario, access_token: string)`, `removeUserAndToken()` para guardar y eliminar tanto el usuario como el token de la sesión, respectivamente.
+
+### Gestión de cabeceras (HttpHeaders)
+Dado que la mayoría de peticiones al servidor necesitarán unas cabeceras con el token incrustado, se ha creado el servicio auxiliar `HttpHeadersService` para crear cabeceras de distintos tipos:
+* `getHeadersWithoutToken()` devuelve un objeto headers sin token de accesso.
+* `getHeadersWithToken()` devuelve las headers con el token de acceso.
+* `getHeadersWithTokenArrayBuffer()` devuelve un objeto HTTPOptions con el token en las headers. Al sustituirse por las headers en la petición al servidor, permite la descarga de un archivo.
