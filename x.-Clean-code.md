@@ -149,29 +149,30 @@ En el caso de los archivos de la vista de cada componente (`.component.html`), l
 **Las variables que tomen un valor constante para toda la aplicación deberán parametrizarse** en el archivo correspondiente al framework. De esta forma, se reducirán los errores al teclear o copiar y pegar código.
 
 En el caso de **Laravel, se almacenarán en la clase auxiliar `Parametros`** como variables públicas constantes:
-    ```php
-    //----Roles de empresa
-    public const REPRESENTANTE_LEGAL = 1;
-    public const RESPONSABLE_CENTRO = 2;
-    public const TUTOR_EMPRESA = 3;
+```php
+//----Roles de empresa
+public const REPRESENTANTE_LEGAL = 1;
+public const RESPONSABLE_CENTRO = 2;
+public const TUTOR_EMPRESA = 3;
 
-    //----Roles de docente
-    public const DIRECTOR = 1;
-    public const JEFE_ESTUDIOS = 2;
-    public const TUTOR = 3;
-    public const PROFESOR = 4;
-    ```
+//----Roles de docente
+public const DIRECTOR = 1;
+public const JEFE_ESTUDIOS = 2;
+public const TUTOR = 3;
+public const PROFESOR = 4;
+```
+
 En el caso de **Angular, se almacenarán en los archivos `environment`** (`environment.ts` y `envinronment.prod.ts`):
-    ```ts
-    export const environment = {
-        production: false, //true si es environment.prod.ts
-        apiUrl: "http://localhost:8000/api/",
-        alumnos: "alumnos",
-        materias: "materias",
-        matriculas: "matriculas",
-        notas: "notas",
-        unidades: "unidades",
-        profesores: "profesores",
-        apiUrlFirma: "http://localhost:8000/api/"
-    };
-    ```
+```ts
+export const environment = {
+    production: false, //true si es environment.prod.ts
+    apiUrl: "http://localhost:8000/api/",
+    alumnos: "alumnos",
+    materias: "materias",
+    matriculas: "matriculas",
+    notas: "notas",
+    unidades: "unidades",
+    profesores: "profesores",
+    apiUrlFirma: "http://localhost:8000/api/"
+};
+```
