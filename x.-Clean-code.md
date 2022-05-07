@@ -49,6 +49,7 @@ Sería conveniente picar código teniendo en cuenta unos mínimos:
 En cualquier proyecto mínimamente extenso, es importante agrupar los métodos según la funcionalidad a la que están asociados, de forma que se mantenga cierto orden y el código sea más fácil de explorar. La estructura `#region ... #endregion` está presente en muchos lenguajes de programación y de marcas actuales, y nos permite agrupar código bajo un título para contraerlo o visualizarlo a conveniencia en los editores de código.
 
 **Se debe agrupar el código, usando `#region ... #endregion`, en los tres lenguajes en los que está escrito el proyecto**: php, js y html
+
 ### PHP - Laravel
 En la parte del servidor, pondremos énfasis agrupando el código de dos tipos de archivos: **el archivo de rutas (api.php)** y los **Controladores**.
 
@@ -142,4 +143,35 @@ En el caso de los archivos de la vista de cada componente (`.component.html`), l
         ...
     </div>
     <!-- #endregion -->
+    ```
+
+## Parametrización
+**Las variables que tomen un valor constante para toda la aplicación deberán parametrizarse** en el archivo correspondiente al framework. De esta forma, se reducirán los errores al teclear o copiar y pegar código.
+
+En el caso de **Laravel, se almacenarán en la clase auxiliar `Parametros`** como variables públicas constantes:
+    ```php
+    //----Roles de empresa
+    public const REPRESENTANTE_LEGAL = 1;
+    public const RESPONSABLE_CENTRO = 2;
+    public const TUTOR_EMPRESA = 3;
+
+    //----Roles de docente
+    public const DIRECTOR = 1;
+    public const JEFE_ESTUDIOS = 2;
+    public const TUTOR = 3;
+    public const PROFESOR = 4;
+    ```
+En el caso de **Angular, se almacenarán en los archivos `environment`** (`environment.ts` y `envinronment.prod.ts`):
+    ```ts
+    export const environment = {
+        production: false, //true si es environment.prod.ts
+        apiUrl: "http://localhost:8000/api/",
+        alumnos: "alumnos",
+        materias: "materias",
+        matriculas: "matriculas",
+        notas: "notas",
+        unidades: "unidades",
+        profesores: "profesores",
+        apiUrlFirma: "http://localhost:8000/api/"
+    };
     ```
