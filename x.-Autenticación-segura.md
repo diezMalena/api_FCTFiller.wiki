@@ -90,6 +90,30 @@ $token = $user->createToken('authToken')->accessToken;
 $usuario = Auxiliar::getDatosUsuario($user);
 ```
 
+### Protección de rutas - Middlewares
+Para proteger las rutas de la API, se utilizan los middlewares de Laravel. Para usarlos, se debe crear el archivo con el comando `php artisan make:middleware NombreMiddleware` e incluir su ruta en el archivo `Kernel.php`. Se utilizan tres clases de middleware de autenticación:
+
+* **Autenticación automática**. Comprueba si el token corresponde a un usuario autenticado. Se incorpora a una ruta como `'auth:api'`, justo después de `'Cors'`.
+* **Autenticación de perfil**. Comprueba si el token corresponde a un usuario con cierto perfil. **No debe ponerse más de uno en cada ruta o grupo de rutas**. Se incorpora después del middleware `'auth:api'`:
+    + `'alumno'`: deja pasar a los usuarios con perfil de alumno.
+    + `'profesor'`: deja pasar a los usuarios con perfil de profesor.
+    + `'trabajador'`: deja pasar a los usuarios con perfil de trabajador.
+* **Autenticación de rol**. Comprueba si el token corresponde a un usuario con cierto rol. Hace la comprobación de perfil previa. **No debe ponerse más de uno en cada ruta**. Se incorpora después de `'auth:api'`:
+   + `'director'`: deja pasar a los usuarios con perfil de profesor y rol de director.
+   + `'jefatura'`: deja pasar a los usuarios con perfil de profesor y rol de jefatura o director.
+   + `'tutor'`: deja pasar a los usuarios con perfil de profesor y rol de tutor.
+   + `'representante'`: deja pasar a los usuarios con perfil de trabajador y rol de representante legal.
+   + `'responsable'`: deja pasar a los usuarios con perfil de trabajador y rol de responsable de centro de trabajo.
+   + `'tutor_empresa'`: deja pasar a los usuarios con perfil de trabajador y rol de tutor de empresa o de responsable de centro de trabajo.
+
+Un ejemplo de aplicación de middlewares en `api.php` sería:
+```php
+Route::group(['middleware' => ['Cors', 'auth:api', 'profesor']], function () {
+    // Si se quiere añadir un middleware extra a una sola ruta:
+    Route::any('prueba', [ControladorGenerico::class, 'prueba'])->middleware('tutor');
+});
+```
+
 ### Funciones CRUD de usuarios
 Dado que el registro de usuarios se había hecho en otras funcionalidades antes de implementar ésta, se crearon cuatro métodos básicos de CRUD para la nueva tabla _users_:
 * **C**reate (añadir): `addUser(Model $user, string $perfil)` - Devuelve un código estándar http.
