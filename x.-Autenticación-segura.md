@@ -59,7 +59,7 @@ El proceso que se siguió para incluir Passport en nuestra API está contemplado
 ### Migración de _view_ a _users_
 Para poder implementar el token de autenticación de forma sencilla, Laravel ofrece el Model **User**, que cuenta con los atributos, características y métodos básicos de un usuario estándar de aplicación web. Entre otras cosas, permite dar la opción de recordar el token, guardándolo en la base de datos; y oculta este atributo y la contraseña por defecto.
 
-Dado que la estructura básica de **User** no era suficiente para la información que necesitábamos almacenar, se añadió el atributo _tipo_ al modelo, que indica si el usuario es alumno, profesor o trabajador de una empresa. Para trasladar estos cambios a la base de datos, se hubo de [crear una _migration_ específica](https://stackoverflow.com/questions/32624530/how-to-add-new-column-in-laravels-default-users-table):
+Dado que la estructura básica de **User** no era suficiente para la información que necesitábamos almacenar, se añadió el atributo _tipo_ al modelo y a la _migration_ correspondiente, que indica si el usuario es alumno, profesor o trabajador de una empresa. Sin embargo, la tabla de usuarios ya estaba migrada, así que se hubo de [crear una _migration_ específica](https://stackoverflow.com/questions/32624530/how-to-add-new-column-in-laravels-default-users-table):
 
 `php artisan make:migration add_new_fields_to_users_table`
 
@@ -71,7 +71,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-Como esto no se hizo al empezar la aplicación de 0, sino que ya contábamos con los datos de los usuarios en una vista, se debía hacer un cambio más a la tabla: importar todos los datos de la _view_ a la tabla _users_. Para ello, se introdujo tras la definición de la tabla un insert masivo (con Query Builder), basándonos en la `SELECT` que generaba la vista.
+El siguiente paso era importar todos los datos de la _view_ de usuarios a la tabla _users_. Para ello, se introdujo tras la definición de la tabla un insert masivo (con Query Builder), basándonos en la `SELECT` que generaba la vista.
 
 Para que estos cambios fueran masivos, se ejecutó esta nueva migration mediante el comando: 
 
@@ -135,3 +135,36 @@ Dado que la mayoría de peticiones al servidor necesitarán unas cabeceras con e
 * `getHeadersWithoutToken()` devuelve un objeto headers sin token de accesso.
 * `getHeadersWithToken()` devuelve las headers con el token de acceso.
 * `getHeadersWithTokenArrayBuffer()` devuelve un objeto HTTPOptions con el token en las headers. Al sustituirse por las headers en la petición al servidor, permite la descarga de un archivo.
+
+### Protección de rutas - Guards
+Proteger las rutas en el cliente implica que sólo puedan acceder a ciertas funcionalidades los usuarios que cumplan ciertas condiciones, como haber iniciado sesión o poseer ciertos privilegios. Esto se hizo con los _Guards_ de Angular, que permiten o impiden el paso según las condiciones que se determinen. En este caso, se han creado _Guards_ de sólo dos tipos: `CanActivate`, que regula el componente en sí; y `CanActivateChild`, que regula el componente y sus hijos.
+
+Se han creado tres _Guards_:
+* `LoggedGuard`, de tipo `CanActivateChild`. Permite el paso si se intenta acceder a la ruta una vez se ha hecho login. Se aplica a los módulos que requieran un login, como `DataManagement` y `DataUpload`. Dado que se aplica a los módulos, no es necesario aplicarlo a las rutas de componentes.
+* `PerfilesGuard`, de tipo `CanActivate`. Debe recibir un vector de `strings` con los perfiles a los que se permite pasar al componente. Este vector se envía dentro del objeto data con la ruta correspondiente (ver ejemplo más abajo).
+* `RolesGuard`, de tipo `CanActivate`. Debe recibir un vector de `number` con los roles a los que se permite pasar al componente. Permite pasar a todos los alumnos por defecto, ya que no tienen un rol definido.
+
+Los _Guards_ se integran en los archivos de rutas de cada módulo (`*-routing.module.ts`) de la siguiente manera:
+```ts
+const routes: Routes = [
+    {
+        path: 'data-management',
+        loadChildren: () =>
+            import('./modules/data-management/data-management.module').then(
+                (m) => m.DataManagementModule
+            ),
+        canActivateChild: [LoggedGuard],
+    },
+    // Otras rutas se concatenarían a este vector
+```
+```ts
+    {
+        path: 'gestion-alumnos',
+        component: GestionAlumnosComponent,
+        canActivate: [PerfilesGuard, RolesGuard],
+        data: {
+            perfiles: ['profesor'],
+            roles: [1, 2],
+        },
+    },
+```
