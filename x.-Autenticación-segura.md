@@ -147,6 +147,7 @@ Se han creado tres _Guards_:
 Los _Guards_ se integran en los archivos de rutas de cada módulo (`*-routing.module.ts`) de la siguiente manera:
 ```ts
 const routes: Routes = [
+    // Ejemplo de logged (módulo)
     {
         path: 'data-management',
         loadChildren: () =>
@@ -155,9 +156,7 @@ const routes: Routes = [
             ),
         canActivateChild: [LoggedGuard],
     },
-    // Otras rutas se concatenarían a este vector
-```
-```ts
+    // Ejemplo de perfiles y roles (componentes)
     {
         path: 'gestion-alumnos',
         component: GestionAlumnosComponent,
@@ -167,4 +166,5 @@ const routes: Routes = [
             roles: [1, 2],
         },
     },
+];
 ```
