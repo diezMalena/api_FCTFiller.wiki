@@ -142,7 +142,12 @@ Proteger las rutas en el cliente implica que sólo puedan acceder a ciertas func
 Se han creado tres _Guards_:
 * `LoggedGuard`, de tipo `CanActivateChild`. Permite el paso si se intenta acceder a la ruta una vez se ha hecho login. Se aplica a los módulos que requieran un login, como `DataManagement` y `DataUpload`. Dado que se aplica a los módulos, no es necesario aplicarlo a las rutas de componentes.
 * `PerfilesGuard`, de tipo `CanActivate`. Debe recibir un vector de `strings` con los perfiles a los que se permite pasar al componente. Este vector se envía dentro del objeto data con la ruta correspondiente (ver ejemplo más abajo).
-* Guards de perfiles específicos // Explicar roles opcionales
+* Guards de perfiles específicos, de tipo `CanActivate`. Sólo se debe pasar uno de estos guards simultáneamente. Hasta el momento, se ha hecho uno por cada perfil:
+    + `AlumnosGuard`: deja pasar a los alumnos.
+    + `ProfesoresGuard`: deja pasar a los profesores. Se puede enviar como `data` un atributo `roles` que contenga un vector de números (correspondientes a los roles del sistema), de forma que restrinja el acceso a los profesores con ciertos roles. Si no se se envían los roles, deja pasar a todos los profesores.
+    + `TrabajadoresGuard`: deja pasar a los trabajadores. Su funcionamiento respecto a los roles es el igual que `ProfesoresGuard`.
+
+    En caso de que se necesite restringir el acceso de forma más específica (una ruta a la que sólo deban acceder tutores de empresa, tutores de centro y alumnos, por ejemplo), se deberá crear un guard y documentar.
 
 
 Los _Guards_ se integran en los archivos de rutas de cada módulo (`*-routing.module.ts`) de la siguiente manera:
@@ -165,6 +170,11 @@ const routes: Routes = [
         data: {
             roles: [1, 2],
         },
+    },
+    {
+        path: 'ruta-trabajadores',
+        component: GestionAlumnosComponent,
+        canActivate: [TrabajadoresGuard],      
     },
 ];
 ```
