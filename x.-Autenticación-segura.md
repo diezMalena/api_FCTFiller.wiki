@@ -102,6 +102,7 @@ Para proteger las rutas de la API, se utilizan los middlewares de Laravel. Para 
    + `'director'`: deja pasar a los usuarios con perfil de profesor y rol de director.
    + `'jefatura'`: deja pasar a los usuarios con perfil de profesor y rol de jefatura o director.
    + `'tutor'`: deja pasar a los usuarios con perfil de profesor y rol de tutor.
+   + `'alumno_profesor'`: deja pasar a los usuarios con perfi de profesor y de alumno.
    + `'representante'`: deja pasar a los usuarios con perfil de trabajador y rol de representante legal.
    + `'responsable'`: deja pasar a los usuarios con perfil de trabajador y rol de responsable de centro de trabajo.
    + `'tutor_empresa'`: deja pasar a los usuarios con perfil de trabajador y rol de tutor de empresa o de responsable de centro de trabajo.
