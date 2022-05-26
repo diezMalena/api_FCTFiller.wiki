@@ -44,4 +44,4 @@
 3. A continuación se nos mostrarán estas ventanas
    
    - apache2 (pulsamos espacio)  -> Aceptar
-- ![image](https://user-images.githubusercontent.com/91257115/170444465-edcccee9-144c-4181-acf4-2cd26c306013.png)
+![image](https://user-images.githubusercontent.com/91257115/170444465-edcccee9-144c-4181-acf4-2cd26c306013.png)
