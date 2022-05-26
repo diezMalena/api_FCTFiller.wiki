@@ -71,7 +71,7 @@
    - $cfg['Servers'][$i]['controluser'] = 'phpmyadmin';
    - $cfg['Servers'][$i]['controlpass'] = 'tu contraseña';
 4. Por último reiniciamos el servicio de MySQL con systemctl restart mysql.service.
-
+---
 - Otro error muy común es que, cuando estas intalando phpMyAdmin no te permita ingresar la contraseña que has elegido por que no satisface
   los requisitos de contraseñas, esto es lo que debes hacer
 
