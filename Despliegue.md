@@ -1,4 +1,4 @@
-# Instalación PHP
+# Instalar PHP
 
 1. Actualizamos el sistema.
    - sudo apt update
@@ -35,4 +35,4 @@
 5. Ahora esta todo listo, podemos salirnos de mysql.
    - quit;
 
- # Instalación phpMyAdmin
+ # Instalar phpMyAdmin
