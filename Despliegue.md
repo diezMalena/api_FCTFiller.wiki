@@ -63,3 +63,11 @@
 - En phpmyadmin me han surgido estos dos errores que se solucionan a la vez.  
 ![image](https://user-images.githubusercontent.com/91257115/170448326-63a40ed5-1aba-4fd8-a6e5-42561945044b.png)
 
+1. Primero ingresamos en mysql como root
+   - mysql -u root -p
+2. Creamos el usuario phpmyadmin así. 
+   - CREATE USER 'pma'@'localhost' IDENTIFIED BY 'tu contraseña';
+3. En el archivo config.inc.php (que depende de si estás configurando un xampp estará en xampp/phpMyAdmin/config.inc.php,  o si estás desde    un linux en /etc/phpmyadmin/config.inc.php) cambiamos estas dos líneas.
+   - $cfg['Servers'][$i]['controluser'] = 'phpmyadmin';
+   - $cfg['Servers'][$i]['controlpass'] = 'tu contraseña';
+4. Por último reiniciamos el servicio de MySQL con systemctl restart mysql.service.
