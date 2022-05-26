@@ -28,8 +28,11 @@
 3. Debemos cambiar dos de los parametros para que se nos permita poner la contraseña que queramos
    - SET GLOBAL validate_password_policy=LOW; o SET GLOBAL validate_password.policy=LOW;
    - SET GLOBAL validate_password_length=1; o -SET GLOBAL validate_password.length=1;
-4. Ahora crearemos usuarios con sus permisos
+4. Ahora crearemos usuarios con sus permisos (hacer esto por cada usuario)
    - CREATE USER 'david'@'%' IDENTIFIED BY 'david';
    - GRANT ALL PRIVILEGES ON *.* TO 'david'@'%' WITH GRANT OPTION;
+   - FLUSH PRIVILEGES;
+5. Ahora esta todo listo, podemos salirnos de mysql.
+   -quit;
 
  
