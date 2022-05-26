@@ -20,4 +20,16 @@
 
 ### Configuración MySQL
 
+1. Accedemos a la consola mysql
+   - mysql -u root -p
+   - use mysql
+2. Primero vamos a comprobar el estado de las variables relaccionadas con los requisitos de las contraseñas
+   - SHOW VARIABLES LIKE 'validate_password%';
+3. Debemos cambiar dos de los parametros para que se nos permita poner la contraseña que queramos
+   - SET GLOBAL validate_password_policy=LOW; o SET GLOBAL validate_password.policy=LOW;
+   - SET GLOBAL validate_password_length=1; o -SET GLOBAL validate_password.length=1;
+4. Ahora crearemos usuarios con sus permisos
+   - CREATE USER 'david'@'%' IDENTIFIED BY 'david';
+   - GRANT ALL PRIVILEGES ON *.* TO 'david'@'%' WITH GRANT OPTION;
+
  
