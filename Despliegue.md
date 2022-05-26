@@ -35,4 +35,4 @@
 5. Ahora esta todo listo, podemos salirnos de mysql.
    - quit;
 
- 
+ # Instalación phpMyAdmin
