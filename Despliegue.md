@@ -18,6 +18,6 @@
    - mysql_secure_installation
 5. Le daremos a todas que sí, menos a la que permite al usuario root conectarse remotamente, la de usuarios anónimos y la de cambiar la contraseña, ya que nosotros ya la cambiamos en pasos anteriores.
 
-## En la consola MySQL
+### En la consola MySQL
 
  
