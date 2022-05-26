@@ -20,15 +20,15 @@
 
 ### Configuración MySQL
 
-1. Accedemos a la consola mysql
+1. Accedemos a la consola mysql.
    - mysql -u root -p
    - use mysql
-2. Primero vamos a comprobar el estado de las variables relaccionadas con los requisitos de las contraseñas
+2. Primero vamos a comprobar el estado de las variables relaccionadas con los requisitos de las contraseñas.
    - SHOW VARIABLES LIKE 'validate_password%';
-3. Debemos cambiar dos de los parametros para que se nos permita poner la contraseña que queramos
+3. Debemos cambiar dos de los parametros para que se nos permita poner la contraseña que queramos.
    - SET GLOBAL validate_password_policy=LOW; o SET GLOBAL validate_password.policy=LOW;
    - SET GLOBAL validate_password_length=1; o -SET GLOBAL validate_password.length=1;
-4. Ahora crearemos usuarios con sus permisos (hacer esto por cada usuario)
+4. Ahora crearemos usuarios con sus permisos (hacer esto por cada usuario).
    - CREATE USER 'david'@'%' IDENTIFIED BY 'david';
    - GRANT ALL PRIVILEGES ON *.* TO 'david'@'%' WITH GRANT OPTION;
    - FLUSH PRIVILEGES;
@@ -39,17 +39,17 @@
 
 1. Actualizamos el sistema.
    - sudo apt update
-2. Instalamos phpmyadmin
+2. Instalamos phpmyadmin.
    - sudo apt install phpMyAdmin
-3. A continuación se nos mostrarán estas ventanas
+3. A continuación se nos mostrarán estas ventanas.
    
    - apache2 (pulsamos espacio)  -> Aceptar  
      ![image](https://user-images.githubusercontent.com/91257115/170444465-edcccee9-144c-4181-acf4-2cd26c306013.png)
 
-   - Si  
+   - Si.  
     ![image](https://user-images.githubusercontent.com/91257115/170445078-e1353be3-a7d6-4f94-878d-42be8fe401f5.png)
 
-   - Introducimos la contraseña y la repetimos en la siguiente pantalla  
+   - Introducimos la contraseña y la repetimos en la siguiente pantalla.  
     ![image](https://user-images.githubusercontent.com/91257115/170445167-f6f406d1-90ca-4516-95a0-3401079fb998.png)
 
 4. Añadimos esta línea al final en el archivo apache2.conf que se encuentra en etc/apache2.  
