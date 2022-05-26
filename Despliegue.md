@@ -55,7 +55,7 @@
 4. Añadimos esta línea al final en el archivo apache2.conf que se encuentra en etc/apache2.  
    ![image](https://user-images.githubusercontent.com/91257115/170446120-efaa4a2c-2ca2-4d5c-a7e9-d71c4b6d03ad.png)
 
-5. Si necesitaraís reconfigurar phpMyAdmin:
+5. Como reconfigurar phpMyAdmin.
    - sudo dpkg-reconfigure phpmyadmin
 
 ### Problemas encontrados
