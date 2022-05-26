@@ -58,5 +58,8 @@
 5. Como reconfigurar phpMyAdmin.
    - sudo dpkg-reconfigure phpmyadmin
 
-### Problemas encontrados
+### Errores encontrados
+
+- En phpmyadmin me han surgido estos dos errores que se solucionan a la vez.  
+![image](https://user-images.githubusercontent.com/91257115/170448326-63a40ed5-1aba-4fd8-a6e5-42561945044b.png)
 
