@@ -44,13 +44,15 @@
 3. A continuación se nos mostrarán estas ventanas
    
    - apache2 (pulsamos espacio)  -> Aceptar  
-![image](https://user-images.githubusercontent.com/91257115/170444465-edcccee9-144c-4181-acf4-2cd26c306013.png)
+     ![image](https://user-images.githubusercontent.com/91257115/170444465-edcccee9-144c-4181-acf4-2cd26c306013.png)
 
    - Si  
-![image](https://user-images.githubusercontent.com/91257115/170445078-e1353be3-a7d6-4f94-878d-42be8fe401f5.png)
+    ![image](https://user-images.githubusercontent.com/91257115/170445078-e1353be3-a7d6-4f94-878d-42be8fe401f5.png)
 
    - Introducimos la contraseña y la repetimos en la siguiente pantalla  
-![image](https://user-images.githubusercontent.com/91257115/170445167-f6f406d1-90ca-4516-95a0-3401079fb998.png)
+    ![image](https://user-images.githubusercontent.com/91257115/170445167-f6f406d1-90ca-4516-95a0-3401079fb998.png)
 
+4. Añadimos esta línea al final en el archivo apache2.conf que se encuentra en etc/apache2.  
+   ![image](https://user-images.githubusercontent.com/91257115/170446120-efaa4a2c-2ca2-4d5c-a7e9-d71c4b6d03ad.png)
 
 
