@@ -33,6 +33,6 @@
    - GRANT ALL PRIVILEGES ON *.* TO 'david'@'%' WITH GRANT OPTION;
    - FLUSH PRIVILEGES;
 5. Ahora esta todo listo, podemos salirnos de mysql.
-   -quit;
+   - quit;
 
  
