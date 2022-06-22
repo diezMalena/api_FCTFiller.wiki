@@ -79,16 +79,23 @@ Al pulsar el botón de guardar, se invoca al método `actualizarDiasVehiculoPriv
 ### Añadir o editar tickets
 Como se ha mencionado anteriormente, esta vista permite almacenar, editar y eliminar tickets de manutención y transporte público. Cómo ambos funcionan de manera similar, se explicará su funcionamiento generalizado.
 
-Al crear o editar tickets se emite a la variable del tipo `EventEmitter<any>` del servicio un objeto del tipo `FacturaManutencion` o `FacturaTransporte` (vacía en caso de ser una creación, pasando por parámetro de la vista la factura correspondiente en caso de ser una edición), además de una variable del tipo `ModoEdicion`; un enum que contiene valores según deseemos mostrar información o editarla en un modal.
+Al crear o editar tickets, al abrir el modal `ModalTicketDesplazamiento` o `ModalTicketManutencion`, se emite a la variable del tipo `EventEmitter<any>` del servicio un objeto del tipo `FacturaManutencion` o `FacturaTransporte` (vacía en caso de ser una creación, pasando por parámetro de la vista la factura correspondiente en caso de ser una edición) en la vista padre, además de una variable del tipo `ModoEdicion`; un enum que contiene valores según deseemos mostrar información o editarla en un modal.
 
-En las facturas de transporte se pueden añadir o editar los siguientes campos:
+En las facturas de transporte se pueden agregar o editar la siguiente información:
 * Fecha
 * Importe
 * Origen
 * Destino
 * Imagen
 
+En las facturas de manutención:
+* Fecha
+* Importe
+* Imagen
 
+Si el formulario es válido (se han rellenado al menos los campos marcados con un asterisco rojo), se recogen los datos de la factura, se invoca al método `actualizarDatosGastoAlumno(gasto: Gasto)` del servicio y se llama a la ruta API `api/actualizarDatosGastoAlumno [post]`. Si todo ha salido bien, el servidor devuelve un código HTTP estándar 200. Si algo ha fallado, se devuelve un error HTTP estándar 400.
+
+La subida de ficheros (fotografías de los tickets) se gestiona de la misma manera que en el [CRUD de alumnos](https://github.com/diezMalena/api_FCTFiller/wiki/3.4.XX.-CRUD-de-alumnos#subida-de-ficheros)
 
 ### Anexo V
 Una vez el alumno haya insertado sus gastos en el sistema, puede confirmarlos y generar el [Anexo V](https://github.com/diezMalena/api_FCTFiller/files/8935826/Anexo5.docx). Tras esto, puede subir el documento firmado en formato `.pdf`. Estas funcionalidades están sólo disponibles si el alumno tiene gastos superiores a 0€:
